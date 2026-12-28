@@ -2,6 +2,8 @@
 
 تطبيق ويب عربي: https://baselabd777-creator.github.io/wirdi/
 
+تطبيق أندرويد بإشعارات الأذان: https://github.com/baselabd777-creator/wirdi/releases/latest/download/wirdi.apk
+
 ## مصادر البيانات
 - النص القرآني: quran-json 3.1.2 (QuranEnc)، رخصة CC BY-SA 4.0.
 - تقسيمات القرآن: quran-meta (MIT).
@@ -10,4 +12,7 @@
 - شرح الأحاديث: HadeethEnc.com عبر TheAbubakrAbu/Hadith-JSON-Engine.
 - المتون: aymanalsoed-beep/maknaz (دون ملف رخصة).
 - الأذكار: Seen-Arabic (MIT). المواقيت: adhan (MIT). الطقس: Open-Meteo.
-- التلاوات تُبث من mp3quran.net ولا يحويها هذا المستودع.
+- التلاوات تُبث من mp3quran.net، وتلاوات القطامي القديمة من ملفات رفعها مستخدمون إلى Internet Archive، والفيديوهات مضمّنة من يوتيوب. لا يحوي المستودع أي ملف صوتي أو مرئي.
+- بقية التفاسير تُجلب عند الطلب من spa5k/tafsir_api (v1.4.0).
+- السيرة النبوية لابن هشام من مشروع OpenITI.
+- أدلة السنن مأخوذة من كتب الحديث في المكتبة.
