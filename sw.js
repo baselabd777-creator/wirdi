@@ -1,4 +1,4 @@
-const C='wird-7e4d2ee3',T='wird-taf',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const C='wird-9f0f7f8e',T='wird-taf',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==T).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),taf=u.pathname.includes('/tafsir_api')&&(u.hostname==='cdn.jsdelivr.net'||u.hostname==='raw.githubusercontent.com');if(e.request.method!=='GET'||(u.origin!==location.origin&&!u.hostname.startsWith('fonts.')&&!taf))return;

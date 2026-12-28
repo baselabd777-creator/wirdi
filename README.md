@@ -2,7 +2,7 @@
 
 تطبيق ويب عربي: https://baselabd777-creator.github.io/wirdi/
 
-تطبيق أندرويد بإشعارات الأذان: https://github.com/baselabd777-creator/wirdi/releases/latest/download/wirdi.apk
+تطبيق أندرويد بإشعارات الأذان: https://baselabd777-creator.github.io/wirdi/wirdi.apk
 
 ## مصادر البيانات
 - النص القرآني: quran-json 3.1.2 (QuranEnc)، رخصة CC BY-SA 4.0.
