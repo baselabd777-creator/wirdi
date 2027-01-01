@@ -5,6 +5,7 @@
 تطبيق أندرويد بإشعارات الأذان: https://baselabd777-creator.github.io/wirdi/wirdi.apk
 
 ## مصادر البيانات
+- قائمة البلدان وإحداثياتها: GeoNames (رخصة CC BY 4.0) عبر geonamescache؛ الأسماء العربية أضيفت يدويًا لنحو 400 منها، وعرابة وطرعان والمشهد من ويكيبيديا.
 - النص القرآني: quran-json 3.1.2 (QuranEnc)، رخصة CC BY-SA 4.0.
 - تقسيمات القرآن: quran-meta (MIT).
 - التفسير الميسر (مجمع الملك فهد) عبر spa5k/tafsir_api.

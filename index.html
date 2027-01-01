@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>وِردي: المواقيت والأذكار</title>
-<meta name="claude:search" content="تطبيق عربي لمواقيت الصلاة في القدس والبعنة مع عدّ تنازلي وورد القرآن والأذكار والمسبحة والسنن الرواتب. واجهة سماء تتغير مع الوقت والطقس. Prayer times, adhkar and tasbih tracker.">
+<meta name="claude:search" content="تطبيق عربي لمواقيت الصلاة في القدس وأي بلد تختاره مع عدّ تنازلي وورد القرآن والأذكار والمسبحة والسنن الرواتب. واجهة سماء تتغير مع الوقت والطقس. Prayer times, adhkar and tasbih tracker.">
 <meta name="theme-color" content="#2f6248">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -193,6 +193,21 @@ nav button{font-size:.7rem}nav button span{font-size:1.25rem}
 button:disabled{opacity:.45;cursor:default}
 .chips.tools{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
 .chips.tools button{padding:6px 2px;font-size:.85rem}
+
+/* اختيار البلد */
+#townBtn{max-width:9.5em;overflow:hidden;text-overflow:ellipsis}
+#placeDlg{padding:14px}
+.plc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plc-head h2{margin:0}
+.plc-f{display:block;margin:10px 0}
+.plc-f input{display:block;width:100%;margin-top:4px;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.plc-mine{display:flex;flex-wrap:wrap;gap:8px}
+.plc-mine span{display:inline-flex;gap:2px}
+.plc-mine button[aria-pressed=true]{background:var(--olive);color:var(--card)}
+#plcRes{max-height:38vh;overflow-y:auto;margin-bottom:10px}
+#plcRes .hit{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;margin-bottom:6px;min-height:44px}
+#plcRes .hit span{font-size:.85rem;color:var(--mute);font-weight:400}
+#plcManual summary{cursor:pointer;padding:8px 0}
 </style>
 </head>
 <body>
@@ -200,7 +215,7 @@ button:disabled{opacity:.45;cursor:default}
  <div id="fx" aria-hidden="true"></div>
  <div class="wrap">
   <div class="bar">
-   <div class="seg" role="group" aria-label="المدينة"><button data-city="jer">القدس</button><button data-city="bin">البعنة</button><button data-city="me">📍 موقعي</button></div>
+   <div class="seg" role="group" aria-label="البلد"><button data-city="jer">القدس</button><button id="townBtn">➕ بلدك</button><button data-city="me">📍 موقعي</button></div>
    <div class="bar">
     <button id="themeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
     <button id="soundBtn" aria-label="التنبيهات">🔕 تنبيه</button>
@@ -222,7 +237,7 @@ button:disabled{opacity:.45;cursor:default}
  <div class="libtools" id="libtools"><button id="listenBtn" class="primary">🎧 استمع للتلاوة</button><button id="offBtn">💾 حفظ المكتبة بلا إنترنت</button><span id="offMsg" class="mute" role="status"></span></div>
  <section id="tab-lib" hidden></section>
  <section id="tab-tools" hidden></section>
- <footer>تسجيل الأذان: Aaqib Azeez (CC0) من Wikimedia Commons. تصحيح اتجاه البوصلة في المتصفح بنموذج WMM2025 عبر geomagnetism (Apache-2.0). النص القرآني بالرسم العثماني من حزمة quran-json 3.1.2 (مصدرها QuranEnc، رخصة CC BY-SA 4.0). نصوص الأذكار وتخريجها من قاعدة Seen-Arabic (رخصة MIT). حساب المواقيت بمكتبة adhan (رخصة MIT). بيانات الطقس من Open-Meteo. التفسير الميسر (مجمع الملك فهد) عبر spa5k/tafsir_api. شرح الأحاديث من HadeethEnc.com عبر Hadith-JSON-Engine. التلاوات تُبث من mp3quran.net وInternet Archive، ومقاطع الفيديو من يوتيوب. بقية التفاسير من spa5k/tafsir_api وتُجلب عند الطلب. السيرة النبوية لابن هشام من مشروع OpenITI. تُحفظ بياناتك في هذا المتصفح فقط.</footer>
+ <footer>تسجيل الأذان: Aaqib Azeez (CC0) من Wikimedia Commons. تصحيح اتجاه البوصلة في المتصفح بنموذج WMM2025 عبر geomagnetism (Apache-2.0). قائمة البلدان وإحداثياتها من GeoNames (CC BY 4.0). النص القرآني بالرسم العثماني من حزمة quran-json 3.1.2 (مصدرها QuranEnc، رخصة CC BY-SA 4.0). نصوص الأذكار وتخريجها من قاعدة Seen-Arabic (رخصة MIT). حساب المواقيت بمكتبة adhan (رخصة MIT). بيانات الطقس من Open-Meteo. التفسير الميسر (مجمع الملك فهد) عبر spa5k/tafsir_api. شرح الأحاديث من HadeethEnc.com عبر Hadith-JSON-Engine. التلاوات تُبث من mp3quran.net وInternet Archive، ومقاطع الفيديو من يوتيوب. بقية التفاسير من spa5k/tafsir_api وتُجلب عند الطلب. السيرة النبوية لابن هشام من مشروع OpenITI. تُحفظ بياناتك في هذا المتصفح فقط.</footer>
 </main>
 <nav role="tablist">
  <button role="tab" data-tab="today"><span>🕌</span>اليوم</button>
@@ -234,6 +249,19 @@ button:disabled{opacity:.45;cursor:default}
  <button role="tab" data-tab="tools"><span>🧭</span>الأدوات</button>
 </nav>
 <div id="toast" role="alert" hidden><span id="toastText"></span><button id="toastClose">حسنًا</button></div>
+<dialog id="placeDlg" aria-labelledby="plcT">
+ <div class="plc-head"><h2 id="plcT">اختر بلدك</h2><button id="plcClose" aria-label="إغلاق">✕</button></div>
+ <div id="plcMine"></div>
+ <label class="plc-f">ابحث عن بلدة أو مدينة أو دولة<input id="plcQ" type="search" autocomplete="off" placeholder="مثال: سخنين، الأردن، London"></label>
+ <div id="plcRes" aria-live="polite"></div>
+ <details id="plcManual"><summary>لم تجد بلدك؟ أضفه يدويًا</summary>
+  <label class="plc-f">اسم البلد<input id="plcName" maxlength="40"></label>
+  <label class="plc-f">خط العرض<input id="plcLat" dir="ltr" placeholder="32.93"></label>
+  <label class="plc-f">خط الطول<input id="plcLon" dir="ltr" placeholder="35.27"></label>
+  <div class="chips wrapc"><button id="plcHere">📍 املأ من موقعي الحالي</button><button id="plcAdd" class="primary">أضف</button></div>
+  <p id="plcMsg" role="status"></p>
+ </details>
+</dialog>
 <dialog id="installDlg" aria-labelledby="instT">
  <h2 id="instT">📲 تثبيت التطبيق على الشاشة الرئيسية</h2>
  <p class="mute">يعمل التثبيت الكامل حين تفتح التطبيق من رابط استضافته الخاص في المتصفح نفسه، لا من داخل تطبيق آخر.</p>
@@ -427,7 +455,7 @@ document.addEventListener('input',e=>{if(!e.target.classList?.contains('q')||!ro
    const l=val.trim().length<3?[]:s.list.filter(x=>{const n=norm((x.t||'')+' '+(x.b||''));return w.every(k=>n.includes(k))});
    r.innerHTML=val.trim().length<3?'':`<p class="mute">${l.length} نتيجة${l.length>30?'، تظهر أول 30':''}</p><div class="list">${l.slice(0,30).map(x=>`<button data-l="one" data-a="${x.id}"><b>${esc(x.t)}</b></button>`).join('')}</div>`}},500)});
 document.addEventListener('change',e=>{if(e.target.classList?.contains('num')&&root?.contains(e.target)&&+e.target.value>0)go({k:'book',id:st.v.id,num:+e.target.value},false)});
-window.Lib={show(el){root=el;if(!drawn)draw()},
+window.Lib={load,show(el){root=el;if(!drawn)draw()},
  sec(s){act.sec(s)},
  /* السحب داخل المكتبة: بين الأقسام، وبين الصفحات في القراءة */
  swipe(dir){
@@ -483,9 +511,97 @@ document.addEventListener('input',e=>{if(e.target.id!='snq')return;clearTimeout(
  for(const cat of sunanBox.querySelectorAll('.sncat')){let n=0;for(const it of cat.querySelectorAll('.snit')){const x=d.items[+it.dataset.j],ok=w.every(k=>norm(x[1]+' '+x[2]+' '+x[6]).includes(k));it.hidden=!ok;n+=ok}cat.hidden=!n;cat.open=!!w.length&&n>0;any||=n>0}
  sunanBox.querySelector('#snnone').hidden=any},250)});
 /* ---------- offline ---------- */
-window.Lib.offline=async(out)=>{const names=['quran','mutun','sharh','sunan','sira',...INDEX.flatMap(x=>x[0]=='ahmed'?['h-ahmed-1','h-ahmed-2','h-ahmed-3']:['h-'+x[0]]),...Array.from({length:114},(_,i)=>'t-'+(i+1))];let n=0;
+window.Lib.offline=async(out)=>{const names=['places','quran','mutun','sharh','sunan','sira',...INDEX.flatMap(x=>x[0]=='ahmed'?['h-ahmed-1','h-ahmed-2','h-ahmed-3']:['h-'+x[0]]),...Array.from({length:114},(_,i)=>'t-'+(i+1))];let n=0;
  try{for(const f of names){const r=await fetch(`lib/${f}.js`);if(!r.ok)throw 0;await r.blob();out.textContent=`حُفظ ${++n} من ${names.length}`}out.textContent='✅ حُفظت نصوص المكتبة للعمل بلا إنترنت (التلاوات غير مشمولة).'}
  catch(e){out.textContent='تعذّر إكمال الحفظ. أعد المحاولة.'}};
+})();
+</script>
+<script>
+(()=>{
+'use strict';
+/* ---------- اختيار البلد أو إضافته ---------- */
+let C,db=null,loading=null,hubs=null,countries=null,hits=[],timer=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const clean=s=>String(s).replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+/* توحيد الكتابة للبحث: دون تشكيل ولا همزات ولا فواصل */
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,'').replace(/[‘’'`ʼʿ.]/g,'').replace(/-/g,' ').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const bare=k=>k.replace(/(^| )(ال|al |el |at |as |ar |ad |an )/g,'$1');
+const SUGGEST=['البعنة','الناصرة','حيفا','سخنين','أم الفحم','رام الله','الخليل','غزة','مكة المكرمة','المدينة المنورة','عمّان','القاهرة'];
+const HUBS=['حيفا','الناصرة','عكا','صفد','طبريا','أم الفحم','تل أبيب','بئر السبع','جنين','نابلس','طولكرم','رام الله','الخليل','غزة'];
+const local=cc=>cc=='IL'||cc=='PS';
+
+const load=()=>loading||(loading=Lib.load('places').then(d=>db=d.t.split('\n').map(l=>{const[ar,en,cc,lat,lon,z]=l.split('|');return{ar,en,cc,lat:+lat,lon:+lon,tz:d.tz[+z]}})).catch(e=>{loading=null;throw e}));
+const km=(a,b)=>{const r=Math.PI/180,x=(b.lon-a.lon)*r*Math.cos((a.lat+b.lat)*r/2),y=(b.lat-a.lat)*r;return 6371*Math.hypot(x,y)};
+const nearest=(p,list)=>{let best=null,d=1e9;for(const q of list){const x=km(p,q);if(x<d){d=x;best=q}}return{q:best,d}};
+
+function countryName(cc,lang){try{return new Intl.DisplayNames([lang||'ar'],{type:'region'}).of(cc)}catch(e){return cc}}
+function countryMap(){if(countries)return countries;countries=new Map();
+ for(const cc of new Set(db.map(p=>p.cc)))for(const l of['ar','en'])countries.set(norm(countryName(cc,l)),cc);
+ for(const[n,cc]of[['السعوديه','SA'],['الامارات','AE'],['امريكا','US'],['بريطانيا','GB'],['تركيا','TR'],['سوريه','SY'],['عمان','OM']])countries.set(norm(n),cc);
+ for(const n of['فلسطين','اسرائيل','palestine','israel'])countries.set(norm(n),'LOCAL');
+ return countries}
+
+function search(q){
+ const n=norm(q);if(n.length<2)return[];
+ const s=bare(n),full=[],exact=[],start=[],inside=[];
+ for(const p of db){
+  if(p.k===undefined){p.k=[norm(p.ar),norm(p.en)].filter(Boolean);p.k.push(...p.k.map(bare))}
+  if(p.k.includes(n))full.push(p);
+  else if(p.k.includes(s))exact.push(p);
+  else if(p.k.some(k=>k.startsWith(s)||k.includes(' '+s)))start.push(p);
+  else if(s.length>2&&p.k.some(k=>k.includes(s)))inside.push(p)}
+ /* اسم دولة: أكبر بلداتها */
+ const cc=countryMap().get(n),inC=cc?db.filter(p=>cc=='LOCAL'?local(p.cc):p.cc==cc).slice(0,30):[];
+ return[...new Set([...full,...exact,...inC,...start,...inside])].slice(0,30)}
+
+function sub(p){
+ if(!local(p.cc))return countryName(p.cc);
+ if(!hubs)hubs=HUBS.map(n=>db.find(x=>x.ar==n&&local(x.cc))).filter(Boolean);
+ const{q,d}=nearest(p,hubs);return q&&q!==p&&d<60?'قرب '+q.ar:''}
+
+function list(items,title){hits=items;
+ $('#plcRes').innerHTML=(title?`<p class="mute">${title}</p>`:'')+items.map((p,i)=>`<button class="hit" data-hit="${i}"><b>${p.ar?esc(p.ar):`<bdi>${esc(p.en)}</bdi>`}</b><span>${esc(sub(p))}</span></button>`).join('')}
+
+function mine(){const S=C.S;
+ $('#plcMine').innerHTML=S.places.length?`<p class="mute">بلدانك المحفوظة</p><div class="plc-mine">${S.places.map(p=>`<span><button data-pl="${p.id}" aria-pressed="${S.city==p.id}">${esc(p.n)}</button><button data-del="${p.id}" aria-label="حذف ${esc(p.n)}">✕</button></span>`).join('')}</div>`:''}
+
+function run(){
+ const q=$('#plcQ').value.trim();
+ if(!db){$('#plcRes').innerHTML='<p class="mute">جارٍ تحميل قائمة البلدان…</p>';
+  return load().then(run).catch(()=>{$('#plcRes').innerHTML='<p class="warn">تعذّر تحميل قائمة البلدان. تحقق من الإنترنت، أو أضف بلدك يدويًا.</p>'})}
+ if(norm(q).length<2)return list(SUGGEST.map(n=>db.find(p=>norm(p.ar)==norm(n))).filter(Boolean),'اقتراحات');
+ const r=search(q);
+ if(r.length)return list(r);
+ hits=[];$('#plcRes').innerHTML='<p class="mute">لا نتائج. جرّب الاسم بالإنجليزية، أو أضف بلدك يدويًا من الأسفل.</p>'}
+
+function open(){const d=$('#placeDlg');$('#plcQ').value='';$('#plcMsg').textContent='';$('#plcManual').open=false;mine();if(!d.open)d.showModal();d.scrollTop=0;run()}
+const close=()=>$('#placeDlg').close();
+
+/* الإدخال اليدوي: يقبل الأرقام العربية ولصق «خط العرض، خط الطول» معًا */
+const digits=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٫/g,'.').replace(/−/g,'-');
+async function add(){
+ const msg=t=>$('#plcMsg').textContent=t;
+ let a=digits($('#plcLat').value).trim(),o=digits($('#plcLon').value).trim();
+ const pair=a.match(/^(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)$/);if(pair&&!o){a=pair[1];o=pair[2]}
+ const n=clean($('#plcName').value),lat=a===''?NaN:Number(a.replace(',','.')),lon=o===''?NaN:Number(o.replace(',','.'));
+ if(!n)return msg('اكتب اسم البلد.');
+ if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>64.5||Math.abs(lon)>180)return msg('تحقق من الإحداثيات: خط العرض بين ‎-64.5 و64.5، وخط الطول بين ‎-180 و180.');
+ let tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem';
+ try{await load();const{q,d}=nearest({lat,lon},db);if(q&&d<500)tz=q.tz}catch(e){}
+ for(const id of['#plcName','#plcLat','#plcLon'])$(id).value='';
+ close();C.setPlace({n,lat,lon,tz})}
+
+function init(core){C=core;const d=$('#placeDlg');
+ $('#plcClose').onclick=close;
+ $('#plcQ').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,150)});
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+  if(x.hit!==undefined){const p=hits[+x.hit];if(!p)return;close();C.setPlace({n:clean(p.ar||p.en),lat:p.lat,lon:p.lon,tz:p.tz})}
+  else if(x.pl){close();C.selectPlace(x.pl)}
+  else if(x.del){if(b.dataset.sure){C.delPlace(x.del);mine()}else{b.dataset.sure=1;b.textContent='حذف؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕'}},3000)}}
+  else if(b.id=='plcAdd')add();
+  else if(b.id=='plcHere'){$('#plcMsg').textContent='جارٍ تحديد موقعك…';C.coords((lat,lon)=>{$('#plcLat').value=lat.toFixed(4);$('#plcLon').value=lon.toFixed(4);$('#plcMsg').textContent='مُلئت الإحداثيات. اكتب الاسم ثم اضغط «أضف».'},t=>$('#plcMsg').textContent=t)}})}
+window.Place={init,open,close};
 })();
 </script>
 <script>
@@ -660,14 +776,21 @@ const D=APP_DATA,$=s=>document.querySelector(s),$$=s=>[...document.querySelector
 let TZ='Asia/Jerusalem';
 const APP=window.Android||null; /* تطبيق أندرويد */
 const AR=n=>String(n);
-const CITIES={jer:{n:'القدس',lat:31.778,lon:35.2354},bin:{n:'البعنة',lat:32.928,lon:35.271},me:{n:'موقعك',lat:31.778,lon:35.2354}};
+const CITIES={jer:{n:'القدس',lat:31.778,lon:35.2354},me:{n:'موقعك',lat:31.778,lon:35.2354}};
 /* ---------- storage ---------- */
-let S={city:'jer',theme:null,wx:'auto',sound:!!APP,method:'MWL',adj:{jer:{},bin:{}},days:{},tab:'today',me:null,remind:true,adhan:true,tool:'qibla',timer:null,sw:null};
+let S={city:'jer',places:[],town:null,theme:null,wx:'auto',sound:!!APP,method:'MWL',adj:{jer:{}},days:{},tab:'today',me:null,remind:true,adhan:true,tool:'qibla',timer:null,sw:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('wird-v1')||'{}'))}catch(e){}
 S.adj.me=S.adj.me||{};
-/* المدينة المختارة، وتوقيتها */
-function applyPlace(){if(S.city=='me'&&!S.me)S.city='jer';if(S.me){CITIES.me.lat=S.me.lat;CITIES.me.lon=S.me.lon}
- TZ=S.city=='me'?Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem':'Asia/Jerusalem'}
+S.places=(Array.isArray(S.places)?S.places:[]).filter(p=>p&&p.id&&p.n&&isFinite(p.lat)&&isFinite(p.lon));
+/* من اختار «البعنة» في الإصدار السابق تبقى بلده، بتصحيحاته */
+if(!S.moved){if(S.city=='bin'||Object.keys(S.adj.bin||{}).length){S.places.push({id:'bin',n:'البعنة',lat:32.928,lon:35.271,tz:'Asia/Jerusalem'});S.town='bin'}S.moved=1}
+/* البلد المختار، وتوقيته */
+const deviceTZ=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jerusalem';
+const okTZ=z=>{try{new Intl.DateTimeFormat('en',{timeZone:z});return z}catch(e){return deviceTZ()}};
+function applyPlace(){for(const p of S.places)CITIES[p.id]=p;
+ if(S.city=='me'&&!S.me||!CITIES[S.city])S.city='jer';if(S.me){CITIES.me.lat=S.me.lat;CITIES.me.lon=S.me.lon}
+ S.adj[S.city]=S.adj[S.city]||{};
+ TZ=okTZ(S.city=='me'?deviceTZ():CITIES[S.city].tz||'Asia/Jerusalem')}
 applyPlace();
 const where=()=>S.city=='me'?'حسب موقعك':'في '+CITIES[S.city].n;
 const save=()=>{const k=Object.keys(S.days).sort();while(k.length>14)delete S.days[k.shift()];try{localStorage.setItem('wird-v1',JSON.stringify(S))}catch(e){}};
@@ -712,12 +835,15 @@ function plan(days=400){const out=[],from=Date.now(),start=key(now());
 function syncNative(){if(!APP)return;try{if(S.sound)APP.schedule(window.AK,plan().map(([t,m,k])=>t+'\t'+k+'\t'+m).join('\n'));else APP.cancelAll(window.AK)}catch(e){console.warn(e)}}
 let syncT;const resync=()=>{clearTimeout(syncT);syncT=setTimeout(syncNative,600)};
 /* ---------- location ---------- */
-let locBusy=false,locAsked=false;
+let locBusy=false,locAsked=false,locFill=null;
 function gotLoc(lat,lon){locBusy=false;if(!isFinite(lat)||!isFinite(lon))return;
- const old=S.me,moved=!old||Math.abs(old.lat-lat)>.01||Math.abs(old.lon-lon)>.01,pick=locAsked||S.city!='me';locAsked=false;
+ if(locFill){const f=locFill;locFill=null;locAsked=false;f.ok(lat,lon);return}
+ const old=S.me,moved=!old||Math.abs(old.lat-lat)>.01||Math.abs(old.lon-lon)>.01,pick=locAsked;locAsked=false;
  S.me={lat:+lat.toFixed(4),lon:+lon.toFixed(4)};if(pick)S.city='me';
  if(pick||moved){refreshPlace();if(pick)toast('📍 حُسبت المواقيت حسب موقعك. تحقق من طريقة الحساب في «ضبط المواقيت».')}else save()}
-function locFail(why){locBusy=false;if(!locAsked)return;locAsked=false;toast(why||'تعذّر تحديد الموقع. تأكد من تشغيل خدمة الموقع ومنح الإذن.')}
+function locFail(why){locBusy=false;if(!locAsked)return;locAsked=false;const t=why||'تعذّر تحديد الموقع. تأكد من تشغيل خدمة الموقع ومنح الإذن.';
+ if(locFill){const f=locFill;locFill=null;f.no(t)}else toast(t)}
+function coords(ok,no){locFill={ok,no};getLoc(true)}
 window.onLoc=gotLoc;window.onLocErr=locFail;
 function getLoc(ask){if(ask)locAsked=true;if(locBusy)return;locBusy=true;
  try{if(APP){APP.requestLocation(window.AK,!!ask);return}
@@ -725,6 +851,17 @@ function getLoc(ask){if(ask)locAsked=true;if(locBusy)return;locBusy=true;
   navigator.geolocation.getCurrentPosition(p=>gotLoc(p.coords.latitude,p.coords.longitude),e=>locFail(e.code==1?'رُفض إذن الموقع. فعّله من إعدادات المتصفح ثم أعد المحاولة.':''),{enableHighAccuracy:false,timeout:20000,maximumAge:6e5})}
  catch(e){locFail('')}}
 function refreshPlace(){applyPlace();save();last=Date.now();sig='';arc();hero();sky();render();fetchWx();resync()}
+/* ---------- البلدان المضافة ---------- */
+function selectPlace(id,quiet){if(!CITIES[id])return;S.city=id;if(id!='jer'&&id!='me')S.town=id;locAsked=false;locFill=null;refreshPlace();
+ if(!quiet)toast(`📍 حُسبت المواقيت في ${CITIES[id].n}. قارنها بأذان مسجدك، وتحقق من طريقة الحساب في «ضبط المواقيت».`)}
+function setPlace(p){let e=S.places.find(x=>Math.abs(x.lat-p.lat)<.001&&Math.abs(x.lon-p.lon)<.001);
+ if(!e){e={id:`p${p.lat.toFixed(3)}_${p.lon.toFixed(3)}`,n:p.n,lat:p.lat,lon:p.lon,tz:p.tz};S.places.push(e);
+  while(S.places.length>8){const[old]=S.places.splice(S.places.findIndex(x=>x.id!=S.city&&x!==e),1);delete S.adj[old.id];delete CITIES[old.id]}}
+ else e.n=p.n;
+ CITIES[e.id]=e;selectPlace(e.id)}
+function delPlace(id){S.places=S.places.filter(p=>p.id!=id);delete S.adj[id];delete CITIES[id];
+ if(S.town==id)S.town=S.places.length?S.places[S.places.length-1].id:null;
+ if(S.city==id){S.city='jer';refreshPlace()}else{save();render()}}
 $('#soundBtn').onclick=()=>{S.sound=!S.sound;save();soundLabel();resync();if(S.sound){unlockAudio();try{if(APP)APP.askNotifications(window.AK);else window.Notification&&Notification.permission=='default'&&Notification.requestPermission()}catch(e){}toast(APP?'فُعّلت إشعارات الأذان. تصل والتطبيق مغلق.':'فُعّلت التنبيهات. تعمل ما دام التطبيق مفتوحًا على الشاشة.',true)}else if(APP)toast('أُوقفت الإشعارات.')};
 document.addEventListener('pointerdown',()=>{if(S.sound)unlockAudio()},{once:true});
 function events(k){const T=times(k),m=(d,n)=>new Date(+d+n*6e4);
@@ -782,7 +919,7 @@ function arc(){
  const nx=PR.find(p=>T[p]>t)||'fajr';
  $('#times').innerHTML=PR.map(p=>`<div class="${p==nx?'on':''}">${pname(p,k)}<b>${hm(T[p])}</b></div>`).join('');
  let hij='';try{hij=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-latn',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(t)}catch(e){}
- $('#dateLine').textContent=new Intl.DateTimeFormat('ar-u-nu-latn',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(t)+(hij?' | '+hij+' (تقويم أم القرى)':'');
+ $('#dateLine').textContent=new Intl.DateTimeFormat('ar-u-nu-latn',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(t)+(hij?' | '+hij+' (تقويم أم القرى)':'')+(hm(t)!=t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})?` | الأوقات بتوقيت ${CITIES[S.city].n}`:'');
 }
 /* ---------- readings ---------- */
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
@@ -865,7 +1002,7 @@ function renderToday(c){
  const QA=[['qibla','🧭','القبلة'],['adhan','📢','الأذان'],['clock','🕒','الساعة'],['timer','⏱','المؤقّت'],['quran','📖','القرآن'],['listen','🎧','الاستماع'],['adhkar','🤲','الأذكار'],['tasbih','📿','المسبحة']];
  return`<div class="quick" aria-label="الوصول السريع">${QA.map(([v,i,l])=>`<button data-quick="${v}"><span aria-hidden="true">${i}</span>${l}</button>`).join('')}</div><div class="card now"><h2>المستحب الآن: ${c.friNight?'ليلة الجمعة، ':c.friDay?'يوم الجمعة، ':''}${PN[c.period]}</h2>${adh?`<p><button class="primary" data-goaz="${m}">اقرأ ${adh} 🤲</button></p>`:''}${list.length?list.map(r=>itemR(r,c,'now')).join(''):'<p class="mute">لا توجد سورة مخصوصة في قائمتك لهذا الوقت. أكمل وردك من تبويب القرآن.</p>'}</div>
  <div class="card">${progress('📖 القراءات',rd,rt)}${progress(m=='m'?'🌅 أذكار الصباح':'🌇 أذكار المساء',zd,zt)}${progress('📿 التسبيح',td,700)}${progress('✨ ركعات الرواتب',sDone(c.k),12)}</div>
- <details class="card set" data-d="set"><summary>⚙️ ضبط المواقيت والإشعارات</summary>${S.city=='me'&&S.me?`<p class="mute">موقعك: ${S.me.lat.toFixed(2)}، ${S.me.lon.toFixed(2)} (يُحفظ في هاتفك). <button data-app="loc">تحديث الموقع</button></p>`:''}${notifBox()}<p class="mute">المواقيت محسوبة فلكيًا وليست تقويمًا رسميًا للأوقاف. قارنها بأذان مسجدك وصحّح الفرق بالدقائق.</p>
+ <details class="card set" data-d="set"><summary>⚙️ ضبط المواقيت والإشعارات</summary><p><button data-app="place">🏘️ تغيير البلد أو إضافته</button></p>${S.city=='me'&&S.me?`<p class="mute">موقعك: ${S.me.lat.toFixed(2)}، ${S.me.lon.toFixed(2)} (يُحفظ في هاتفك). <button data-app="loc">تحديث الموقع</button></p>`:''}${notifBox()}<p class="mute">المواقيت محسوبة فلكيًا وليست تقويمًا رسميًا للأوقاف. قارنها بأذان مسجدك وصحّح الفرق بالدقائق.</p>
  <label>طريقة الحساب<select id="method">${METHODS.map(([v,l])=>`<option value="${v}" ${S.method==v?'selected':''}>${l}</option>`).join('')}</select></label>
  ${['fajr','dhuhr','asr','maghrib','isha'].map(p=>`<label>تصحيح ${pname(p,c.k)} ${where()} (دقيقة)<input type="number" min="-60" max="60" data-adj="${p}" value="${S.adj[S.city][p]||0}"></label>`).join('')}</details>`}
 /* ---------- render ---------- */
@@ -886,6 +1023,8 @@ function render(){
  if(S.tab=='sunnah')Lib.sunan($('#sunan'));}
  $$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==S.tab));
  $$('[data-city]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city==S.city));
+ const tb=$('#townBtn'),town=S.town&&CITIES[S.town];
+ tb.textContent=town?town.n+(S.city==S.town?' ▾':''):'➕ بلدك';tb.setAttribute('aria-pressed',!!town&&S.city==S.town);
  const again=fid?document.getElementById(fid):fsel?el.querySelector(fsel):null;again?.focus({preventScroll:true})}
 function stats(){const c=context(),m=['asr','maghrib','isha'].includes(c.period)?'e':'m';return[rStats(c),zStats(azm||m,c.k),[sDone(c.k),12]].map(([a,b])=>a==b&&b>0)}
 function change(fn){const before=stats();fn();save();render();if(stats().some((v,i)=>v&&!before[i])){party();toast('🎉 ما شاء الله، أتممت الورد. تقبّل الله منك.')}}
@@ -923,7 +1062,9 @@ document.addEventListener('click',e=>{
  if(d.tab){goTab(d.tab);scrollTo(0,0)}
  else if(d.quick){quick(d.quick)}
  else if(d.city=='me'){if(S.me){S.city='me';refreshPlace()}getLoc(true)}
- else if(d.city){S.city=d.city;refreshPlace()}
+ else if(d.city){S.city=d.city;locAsked=false;refreshPlace()}
+ else if(b.id=='townBtn'){if(S.town&&CITIES[S.town]&&S.city!=S.town)selectPlace(S.town,true);else Place.open()}
+ else if(d.app=='place')Place.open()
  else if(d.app=='loc')getLoc(true)
  else if(d.app){try{({test:()=>APP.test(window.AK),channel:()=>APP.openChannel(window.AK),battery:()=>APP.openBattery(window.AK)})[d.app]()}catch(x){}}
  else if(d.az){if(d.az=='q')azg='q';else{azg='time';azm=d.az}render()}
@@ -959,6 +1100,7 @@ $('#toastClose').onclick=()=>{$('#toast').hidden=true;if(!APP)Tools.stopAdhan()}
 /* ---------- start ---------- */
 $('#offBtn').onclick=()=>{if(!navigator.serviceWorker?.controller){$('#offMsg').textContent='الحفظ متاح بعد رفع التطبيق على رابط HTTPS وإعادة فتحه.';return}Lib.offline($('#offMsg'))};
 let sig='';
+Place.init({get S(){return S},setPlace,selectPlace,delPlace,coords});
 Tools.init({get S(){return S},get TZ(){return TZ},APP,CITIES,save,context,times,hm,pname,addDays,where,toast,getLoc,unlockAudio,go:goTab,setAdhan});
 try{APP?.adhanSet?.(window.AK,S.adhan)}catch(e){}
 if(S.adhan&&S.sound)Tools.keep();
@@ -969,7 +1111,7 @@ if(APP){$('#installBtn').hidden=true;$('#offBtn').hidden=true;
 else if(S.city=='me')getLoc(false);
 /* يستدعيها التطبيق: بعد منح الأذونات، وعند زر الرجوع */
 window.onPerm=()=>{syncNative();render()};
-window.onBack=()=>{const d=$('#installDlg');if(d.open){d.close();return true}
+window.onBack=()=>{if($('#placeDlg').open){Place.close();return true}const d=$('#installDlg');if(d.open){d.close();return true}
  if(S.tab=='lib'&&Lib.back())return true;if(S.tab!='today'){goTab('today');return true}return false};
 setInterval(()=>{hero();checkAlerts();const c=context(),s=c.k+c.period;if(s!=sig){sig=s;arc();sky();render()}else if(c.t.getSeconds()==0){arc();sky()}},1000);
 setInterval(fetchWx,30*60e3);
